@@ -2,19 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' blob: 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>Laboratorio virtual de Mecánica de Suelos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#02475B">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lab. Suelos">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="taller.css"><link rel="stylesheet" href="juego.css">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#02475B">
+<link rel="stylesheet" href="entrada.css">
 </head>
 <body>
-<div id="visor" aria-hidden="true"><div id="rotulos"></div></div>
-<main id="pantalla" tabindex="-1"></main>
-<div id="hilo" aria-hidden="true"></div>
-<button id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-<dialog id="menu" aria-label="Pausa"></dialog>
-<script src="three.min.js"></script><script src="fisica.js"></script><script src="escenas.js"></script><script src="guia.js"></script><script src="ensayos.js"></script><script src="talud.js"></script><script src="taller.js"></script><script src="casos.js"></script><script src="guion.js"></script><script src="juego.js"></script>
+<main id="entrada"><form id="puerta" autocomplete="off"><h1>Laboratorio virtual de Mecánica de Suelos</h1><label for="clave">Clave del curso</label><input id="clave" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required><label class="ver"><input id="muestra" type="checkbox"> Ver la clave</label><label class="ver"><input id="recuerda" type="checkbox"> Recordar en este equipo</label><button id="entra">Entrar</button><p id="aviso0" role="status"></p><progress id="avance" max="1" value="0" hidden></progress></form></main>
+<noscript>Activa JavaScript para abrir el laboratorio.</noscript>
+<script src="entrada.js"></script>
 </body>
 </html>
