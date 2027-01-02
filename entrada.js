@@ -18,8 +18,8 @@
     for (const [f, u] of Object.entries(M.video)) { try { IMG[f] = url(f, await abre(llave, await trae(u))); dispatchEvent(new CustomEvent('video-listo', { detail: f })); } catch { } }
   }
   (async () => {
-    if (!crypto?.subtle) { $('aviso0').textContent = 'Abre la página con https.'; return; } const M = await (await fetch('d/i.json', { cache: 'no-cache' })).json(); const k = await lee(M.v); if (k) try { await entra(k, M); return; } catch { await guarda(); }
-    let fallos = 0; $('muestra').onchange = e => $('clave').type = e.target.checked ? 'text' : 'password'; $('clave').focus();
+    const pase = window.INTRO?.(); if (!crypto?.subtle) { $('aviso0').textContent = 'Abre la página con https.'; return; } const M = await (await fetch('d/i.json', { cache: 'no-cache' })).json(); const k = await lee(M.v); if (k) try { await pase; await entra(k, M); return; } catch { await guarda(); }
+    let fallos = 0; $('muestra').onchange = e => $('clave').type = e.target.checked ? 'text' : 'password'; pase?.then(() => $('clave')?.focus());
     $('puerta').onsubmit = async ev => { ev.preventDefault(); const b = $('entra'); b.disabled = true; $('aviso0').textContent = 'Revisando la clave';
       try { const base = await crypto.subtle.importKey('raw', cod.encode(limpia($('clave').value)), 'PBKDF2', false, ['deriveKey']), llave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(atob(M.sal), c => c.charCodeAt(0)), iterations: M.vueltas }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); await entra(llave, M, $('recuerda').checked); }
       catch (x) { if (x.name !== 'OperationError') { $('aviso0').textContent = 'No se pudo cargar. Revisa tu conexión.'; $('avance').hidden = true; b.disabled = false; return; } fallos++; $('aviso0').textContent = 'Esa no es la clave. Revísala y prueba de nuevo.'; setTimeout(() => b.disabled = false, Math.min(8000, 500 * 2 ** fallos)); } };
